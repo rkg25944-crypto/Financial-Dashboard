@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Financial Fraud Detection System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <h1>Financial Fraud Detection System</h1>
+        <p>Financial Transaction Analysis Dashboard</p>
+        <span class="project-tag">
+            Blockchain &amp; FinTech Project
+        </span>
+    </header>
+
+    <!-- Main Dashboard -->
+    <h2 class="section-title">Financial Dashboard</h2>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Total Transactions</h3>
+            <h2 id="totalTransactions">150</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Income</h3>
+            <h2 id="totalIncome">75000</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <h2 id="totalExpenses">35000</h2>
+        </div>
+
+        <div class="card">
+            <h3>Fraud Alerts</h3>
+            <h2 id="fraudAlerts">5</h2>
+        </div>
+
+    </div>
+
+    <!-- Add Transaction -->
+    <h2 class="section-title">Add New Transaction</h2>
+
+    <form id="transactionForm">
+
+        <input
+            type="text"
+            id="customer"
+            placeholder="Customer Name"
+            required
+        >
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="Transaction Amount"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <select id="type" required>
+            <option value="">Select Transaction Type</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select>
+
+        <input
+            type="date"
+            id="transactionDate"
+            required
+        >
+
+        <button type="submit">Add Transaction</button>
+
+    </form>
+
+    <!-- Financial Analytics -->
+    <h2 class="section-title">Financial Analytics</h2>
+
+    <div class="chart-container">
+        <canvas id="financeChart"></canvas>
+    </div>
+
+    <!-- Transaction Search -->
+    <h2 class="section-title">Recent Transactions</h2>
+
+    <div class="filter-container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search customer name..."
+        >
+
+        <select id="statusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Safe">Safe</option>
+            <option value="Suspicious">Suspicious</option>
+        </select>
+
+        <select id="typeFilter">
+            <option value="All">All Types</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select>
+
+    </div>
+
+    <button id="exportBtn" type="button">
+        Export Transactions to CSV
+    </button>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Risk Score</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionList">
+
+                <tr>
+                    <td>TXN001</td>
+                    <td>Arun</td>
+                    <td>₹5,000</td>
+                    <td>Income</td>
+                    <td>Safe</td>
+                    <td>10/100</td>
+                </tr>
+
+                <tr>
+                    <td>TXN002</td>
+                    <td>Rahul</td>
+                    <td>₹25,000</td>
+                    <td>Expense</td>
+                    <td>Suspicious</td>
+                    <td>90/100</td>
+                </tr>
+
+                <tr>
+                    <td>TXN003</td>
+                    <td>Kumar</td>
+                    <td>₹3,000</td>
+                    <td>Income</td>
+                    <td>Safe</td>
+                    <td>10/100</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Profit and Loss -->
+    <h2 class="section-title">Profit and Loss Analysis</h2>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Net Profit</h3>
+            <h2 id="netProfit">₹40,000</h2>
+        </div>
+
+        <div class="card">
+            <h3>Financial Status</h3>
+            <h2 id="profitStatus">Profit</h2>
+        </div>
+
+    </div>
+
+    <!-- Performance Dashboard -->
+    <h2 class="section-title">Financial Performance</h2>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Profit Percentage</h3>
+            <h2 id="profitPercentage">0%</h2>
+        </div>
+
+        <div class="card">
+            <h3>Performance Status</h3>
+            <h2 id="performanceStatus">Calculating...</h2>
+        </div>
+
+    </div>
+
+    <!-- Fraud Detection Summary -->
+    <h2 class="section-title">Fraud Detection Summary</h2>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Safe Transactions</h3>
+            <h2 id="safeTransactions">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Suspicious Transactions</h3>
+            <h2 id="suspiciousTransactions">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Financial Risk Analysis -->
+    <h2 class="section-title">Financial Risk Analysis</h2>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Risk Percentage</h3>
+            <h2 id="riskPercentage">0%</h2>
+        </div>
+
+        <div class="card">
+            <h3>Risk Status</h3>
+            <h2 id="riskStatus">Calculating...</h2>
+        </div>
+
+        <div class="card">
+            <h3>High-Risk Transactions</h3>
+            <h2 id="highRiskCount">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Monthly Financial Analysis -->
+    <h2 class="section-title">Monthly Financial Analysis</h2>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Monthly Income</h3>
+            <h2 id="monthlyIncome">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Expenses</h3>
+            <h2 id="monthlyExpenses">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Balance</h3>
+            <h2 id="monthlyBalance">₹0</h2>
+        </div>
+
+    </div>
+
+    <!-- Monthly Trend Chart -->
+    <h2 class="section-title">Monthly Financial Trend</h2>
+
+    <div class="chart-container">
+        <canvas id="monthlyTrendChart"></canvas>
+    </div>
+
+    <!-- Blockchain Verification -->
+    <h2 class="section-title">Blockchain Verification</h2>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Blockchain Status</h3>
+            <h2 id="blockchainStatus">Not Verified</h2>
+        </div>
+
+        <div class="card">
+            <h3>Verified Transactions</h3>
+            <h2 id="verifiedTransactions">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Advanced Fraud Detection -->
+    <h2 class="section-title">Advanced Fraud Detection</h2>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Advanced Fraud Alerts</h3>
+            <h2 id="advancedFraudAlerts">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>High-Risk Customers</h3>
+            <h2 id="highRiskCustomers">0</h2>
+        </div>
+
+    </div>
+    <footer class="dashboard-footer">
+
+    <h3>Financial Fraud Detection System</h3>
+
+    <p>B.Com Blockchain and FinTech Project</p>
+
+    <p>
+        Financial Analysis | Fraud Detection | Blockchain Verification
+    </p>
+
+    <p class="copyright">
+        © 2026 Financial Transaction Analysis Dashboard
+    </p>
+
+</footer>
+
+</div>
+
+<!-- JavaScript Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Project JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>

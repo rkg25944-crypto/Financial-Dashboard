@@ -1,10 +1,10 @@
 
 const STORAGE_KEY = "fraudDetectionTransactions";
 
-const BASE_TRANSACTION_COUNT = 150;
-const BASE_INCOME = 75000;
-const BASE_EXPENSES = 35000;
-const BASE_FRAUD_ALERTS = 5;
+const BASE_TRANSACTION_COUNT = 0;
+const BASE_INCOME = 0;
+const BASE_EXPENSES = 0;
+const BASE_FRAUD_ALERTS = 0;
 
 let transactions = [];
 
